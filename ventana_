@@ -1,0 +1,30 @@
+import tkinter as objeto
+from tkinter import messagebox
+
+
+def mensaje():
+    messagebox.showwarning("AVISO","DATO INVALIDO")
+
+def error():
+    messagebox.ERROR("ERROR", "DATO INVALIDO")
+
+ventana= objeto.Tk()
+ventana.title("Mi Primer Programa")
+ventana.geometry("650x480") #alto x ancho
+ventana.minsize(650,480) #bloquea que modifiquen el tamaño de la ventana
+ventana.maxsize(850,680) #tamaño maximo
+ventana.iconbitmap("Red.ico")
+ventana.configure(bg="#FF5833")
+
+label_nombre=objeto.Label(ventana, text="Nombre: ")
+label_nombre.pack()
+caja1_nombre=objeto.Entry(ventana, width=30)
+boton_enviar=objeto.Button(ventana, text="Guardar", command=mensaje)
+boton_enviar.pack()
+
+boton_borrar=objeto.Button(ventana, text="Borrar", command=error)
+boton_borrar.pack()
+
+
+
+ventana.mainloop()
